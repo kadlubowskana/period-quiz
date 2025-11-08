@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PERIOD.</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: #FFF7F9;
+            color: #333;
+            min-height: 100vh;
+        }
+
+        body {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        /* Tytuł i podtytuł – Quicksand */
+        h1 {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            color: #E76F8F;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        p.subtitle {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 500;
+            color: #E76F8F;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        /* Pytania i przyciski – Poppins */
+        h3 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: #E76F8F;
+            margin-bottom: 10px;
+        }
+
+        button {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            display: block;
+            margin: 10px 0;
+            padding: 10px 20px;
+            background-color: #FFD6E0;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+
+        }
+
+	button {
+    width: 100%;           /* wszystkie przyciski w pytaniu mają taką samą szerokość */
+    box-sizing: border-box; /* uwzględnia padding w szerokości */
+    text-align: left;       /* tekst wyrównany do lewej */
+    margin: 8px 0;          /* trochę odstępu między przyciskami */
+}
+
+
+        button:hover {
+            background-color: #FFB3C6;
+        }
+
+        .fact {
+            background-color: #FFF0F2;
+            padding: 10px 15px;
+            margin-top: 10px;
+            border-left: 4px solid #E76F8F;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+        }
+
+        .result-screen {
+            text-align: justify;
+            margin-top: 50px;
+        }
+
+        .result-screen h2 {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            color: #E76F8F;
+        }
+
+        .result-screen p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>PERIOD.</h1>
+    <p class="subtitle">Dowiedz się więcej o menstruacji, prawach człowieka i period poverty - ogólnie do poprawy i wyglad tego i ten tekst!</p>
+
+    <div id="quiz-container"></div>
+
+    <script>
+        const questions = [
+            {
+                q: "Dlaczego menstruacja jest kwestią praw człowieka?",
+                options: [
+                    { text: "Bo brak dostępu do higieny i edukacji ogranicza prawa - m.in. do zdrowia, edukacji i godności", correct: true, fact: "✅ Poprawna! UN Women podkreśla, że zapewnienie godnych warunków menstruacyjnych jest elementem praw człowieka; dotyczy prawa do zdrowia, edukacji i życia bez dyskryminacji." },
+                    { text: "Bo dotyczy gospodarki hormonalnej", correct: false, fact: "❌ Niepoprawna. Chociaż gospodarka hormonalna jest biologiczna, to kluczowy jest dostęp do higieny i edukacji." },
+                    { text: "Bo menstruacja jest wydarzeniem biologicznym", correct: false, fact: "❌ Niepoprawna. Fakt biologiczny to nie kwestia praw człowieka." }
+                ]
+            },
+            {
+                q: "Jak menstruacyjne tabu wpływa na życie dziewcząt i kobiet?",
+                options: [
+                    { text: "Nie ma wpływu", correct: false, fact: "❌ Niepoprawna. Tabu ma realny wpływ na życie dziewcząt i kobiet." },
+                    { text: "Tabu ma głównie funkcję kulturową i nie wpływa na edukację", correct: false, fact: "❌ Niepoprawna. Tabu wpływa również na edukację i życie społeczne." },
+                    { text: "Może powodować wstyd, izolację społeczną i rezygnację z życia szkolnego lub zawodowego", correct: true, fact: "✅ Poprawna! UN Women zwraca uwagę, że tabu i wstyd pogłębiają nierówności, bo dziewczęta często boją się mówić o swoich potrzebach i rezygnują z aktywności." }
+                ]
+            },
+            {
+                q: "Jak ubóstwo menstruacyjne wpływa na gospodarkę?",
+                options: [
+                    { text: "Zwiększa zatrudnienie kobiet", correct: false, fact: "❌ Niepoprawna. Brak dostępu do produktów nie zwiększa zatrudnienia." },
+                    { text: "Nie ma wpływu ekonomicznego", correct: false, fact: "❌ Niepoprawna. Ubóstwo menstruacyjne ma realne skutki ekonomiczne." },
+                    { text: "Powoduje straty - osoby menstruujące opuszczają pracę i szkołę, zmniejszając aktywność zawodową w przyszłości", correct: true, fact: "✅ Poprawna! Mniej edukacji = mniejsze szanse zawodowe = mniejsza aktywność na rynku pracy." }
+                ]
+            },
+            {
+                q: "Dlaczego warto wprowadzać darmowe produkty menstruacyjne w szkołach i instytucjach publicznych?",
+                options: [
+                    { text: "Aby zwiększyć komfort jedynie w budynkach państwowych", correct: false, fact: "❌ Niepoprawna. Chodzi o równość i edukację, nie tylko komfort." },
+                    { text: "Aby zapewnić równość w edukacji i zmniejszyć absencję osób menstruujących", correct: true, fact: "✅ Poprawna! Tam, gdzie szkoły zapewniają produkty menstruacyjne, spada liczba opuszczonych zajęć i wzrasta wsparcie dla uczennic." },
+                    { text: "Aby promować konkretną markę produktów", correct: false, fact: "❌ Niepoprawna. Chodzi o równość i zdrowie, nie marketing." }
+                ]
+            }
+        ];
+
+        let score = 0;
+        let answeredQuestions = 0;
+
+        const container = document.getElementById('quiz-container');
+
+        questions.forEach((q, index) => {
+            const questionDiv = document.createElement('div');
+            questionDiv.style.marginBottom = "30px";
+
+            const questionTitle = document.createElement('h3');
+            questionTitle.innerText = `Pytanie ${index + 1}: ${q.q}`;
+            questionDiv.appendChild(questionTitle);
+
+            q.options.forEach(option => {
+                const btn = document.createElement('button');
+                btn.innerText = option.text;
+                btn.onclick = () => {
+                    if (!btn.clicked) {
+                        const factDiv = document.createElement('div');
+                        factDiv.className = "fact";
+                        factDiv.innerHTML = option.fact + "<br>Źródło: UN Women – Headquarters";
+                        questionDiv.appendChild(factDiv);
+                        btn.clicked = true;
+
+                        // Aktualizacja punktów
+                        if(option.correct) score++;
+                        answeredQuestions++;
+
+                        // Jeśli wszystkie pytania zostały odpowiedziane, pokaż ekran końcowy
+                        if(answeredQuestions === questions.length) {
+                            setTimeout(showResult, 500); // małe opóźnienie, żeby fakt zdążył się pojawić
+                        }
+                    }
+                };
+                questionDiv.appendChild(btn);
+            });
+
+            container.appendChild(questionDiv);
+        });
+
+        function showResult() {
+            container.innerHTML = ""; // czyści quiz
+            const resultDiv = document.createElement('div');
+            resultDiv.className = "result-screen";
+
+            const resultTitle = document.createElement('h2');
+            resultTitle.innerText = `Twój wynik: ${score} / ${questions.length}`;
+            resultDiv.appendChild(resultTitle);
+
+            const resultMessage = document.createElement('p');
+            if(score === questions.length) {
+                resultMessage.innerText = "Świetnie! Masz pełną wiedzę o menstruacji i Period Poverty 🌸";
+            } else if(score >= questions.length / 2) {
+                resultMessage.innerText = "Dobrze! Ale możesz jeszcze dowiedzieć się więcej o menstruacji i prawach człowieka.";
+            } else {
+                resultMessage.innerText = "Nie martw się! Ten quiz to świetna okazja, żeby poszerzyć swoją wiedzę o menstruacji i Period Poverty.";
+            }
+            resultDiv.appendChild(resultMessage);
+
+            container.appendChild(resultDiv);
+        }
+
+    </script>
+
+</body>
+</html>

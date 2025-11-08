@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PERIOD – Powitanie</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background-color: #FFF7F9;
+        font-family: 'Quicksand', sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .logo {
+        width: 200px;
+        height: 200px;
+        background-color: #FFD6E0; 
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 20px;
+        margin-bottom: 30px;
+        animation: pulse 2s infinite;
+    }
+
+    .logo img {
+        max-width: 100%;
+        max-height: 100%;
+    }
+
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+    }
+
+    h1 {
+        color: #E76F8F;
+        font-size: 28px;
+        max-width: 600px;
+        line-height: 1.4;
+        transition: opacity 0.8s ease, transform 0.8s ease;
+        opacity: 1;
+        min-height: 90px;
+    }
+
+    .language-selection {
+        margin-top: 40px;
+    }
+
+    .lang-btn {
+        background-color: #FFD6E0;
+        border: none;
+        border-radius: 8px;
+        padding: 15px 30px;
+        margin: 10px;
+        font-size: 18px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 0.3s, transform 0.3s;
+        animation: pulseBtn 2s infinite;
+    }
+
+    .lang-btn:hover {
+        background-color: #FFB3C6;
+        transform: scale(1.05);
+    }
+
+    @keyframes pulseBtn {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.02); }
+    }
+</style>
+</head>
+<body>
+
+<div class="logo">
+    <img src="https://via.placeholder.com/150.png?text=LOGO" alt="Logo PERIOD">
+</div>
+
+<h1 id="welcome-text">
+    Witaj w quizie stworzonym w ramach projektu PERIOD – dowiedz się więcej o menstruacji i prawach człowieka!
+</h1>
+
+<div class="language-selection">
+    <button class="lang-btn" onclick="startQuiz('pl')">PL</button>
+    <button class="lang-btn" onclick="startQuiz('en')">EN</button>
+</div>
+
+<script>
+const messages = [
+    "Witaj w quizie stworzonym w ramach projektu PERIOD – dowiedz się więcej o menstruacji i prawach człowieka!",
+    "Welcome to the quiz created for the PERIOD project – learn more about menstruation and human rights!"
+];
+
+let current = 0;
+const welcomeText = document.getElementById("welcome-text");
+
+setInterval(() => {
+    welcomeText.style.opacity = 0;
+    welcomeText.style.transform = "translateY(-20px)";
+
+    setTimeout(() => {
+        current = (current + 1) % messages.length;
+        welcomeText.textContent = messages[current];
+        welcomeText.style.opacity = 1;
+        welcomeText.style.transform = "translateY(0)";
+    }, 800);
+}, 5000);
+
+function startQuiz(lang) {
+    if(lang === 'pl') {
+        window.location.href = "quiz.html";
+    } else if(lang === 'en') {
+        window.location.href = "quiz_en.html";
+    }
+}
+</script>
+
+</body>
+</html>
